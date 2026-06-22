@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ángeles Daniela Patiño Rosales · XV Años</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#0a1520;
+  --navy2:#0f1e2e;
+  --navy3:#162030;
+  --gold:#c9a55a;
+  --gold2:#e8c97a;
+  --cream:#f5f0e8;
+  --muted:#7a90a8;
+  --white:#ffffff;
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--navy);color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── MUSIC BUTTON ── */
+.music-btn{
+  position:fixed;top:16px;right:16px;z-index:200;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(201,165,90,.15);
+  border:1px solid rgba(201,165,90,.4);
+  color:var(--gold);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.music-btn:hover{background:rgba(201,165,90,.25)}
+.music-btn.playing{
+  animation:musicPulse 1.5s ease-in-out infinite;
+}
+@keyframes musicPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,165,90,.4)}
+  50%{box-shadow:0 0 0 8px rgba(201,165,90,0)}
+}
+
+/* ── MUSIC HINT ── */
+.music-hint{
+  position:fixed;top:16px;right:68px;z-index:200;
+  background:rgba(10,21,32,.9);border:1px solid rgba(201,165,90,.3);
+  color:var(--gold);font-size:11px;letter-spacing:1px;
+  padding:8px 14px;border-radius:4px;white-space:nowrap;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:fadeHint 4s ease forwards;
+}
+@keyframes fadeHint{0%{opacity:0;transform:translateX(10px)}10%{opacity:1;transform:translateX(0)}80%{opacity:1}100%{opacity:0;pointer-events:none}}
+
+/* ── FILMSTRIP ── */
+.filmstrip{
+  width:100%;height:44px;background:var(--navy);
+  display:flex;align-items:center;overflow:hidden;
+  border-bottom:1px solid rgba(201,165,90,.12);position:relative;
+}
+.filmstrip::before,.filmstrip::after{
+  content:'';position:absolute;top:0;height:100%;width:50px;z-index:2;
+}
+.filmstrip::before{left:0;background:linear-gradient(90deg,var(--navy),transparent)}
+.filmstrip::after{right:0;background:linear-gradient(-90deg,var(--navy),transparent)}
+.film-holes{display:flex;gap:0;animation:slideFilm 14s linear infinite;white-space:nowrap}
+.film-hole{
+  width:22px;height:16px;border-radius:3px;
+  border:1.5px solid rgba(201,165,90,.25);
+  margin:0 7px;flex-shrink:0;
+}
+.film-text{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:5px;color:var(--gold);z-index:3;white-space:nowrap;
+}
+@keyframes slideFilm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:70px 20px 100px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 20%,rgba(20,50,90,.55) 0%,transparent 70%),
+    linear-gradient(180deg,#060f1a 0%,#0a1520 50%,#050c14 100%);
+}
+.spotlight{
+  position:absolute;top:-5%;left:50%;
+  width:min(500px,130vw);height:min(600px,160vw);
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at top,rgba(201,165,90,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.particle{
+  position:absolute;border-radius:50%;background:var(--gold);opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  10%{opacity:.5}90%{opacity:.15}
+  100%{transform:translateY(-100vh) scale(.2);opacity:0}
+}
+
+.hero-content{position:relative;z-index:2;width:100%;max-width:400px}
+
+.frame-line{
+  width:min(320px,85vw);height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto;
+}
+.frame-box{
+  position:relative;width:min(320px,85vw);margin:10px auto;padding:18px 12px;
+}
+.fc{position:absolute;width:14px;height:14px;border-color:rgba(201,165,90,.6);border-style:solid;}
+.fc.tl{top:0;left:0;border-width:1.5px 0 0 1.5px}
+.fc.tr{top:0;right:0;border-width:1.5px 1.5px 0 0}
+.fc.bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px}
+.fc.br{bottom:0;right:0;border-width:0 1.5px 1.5px 0}
+
+.hero-eyebrow{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;font-weight:300;
+}
+.hero-xv{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(88px,35vw,160px);
+  line-height:.85;letter-spacing:6px;
+  background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 55%,rgba(201,165,90,.3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(22px,7vw,38px);
+  color:var(--white);margin:6px 0 2px;line-height:1.15;
+}
+.hero-fullname{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(11px,3.2vw,18px);
+  letter-spacing:clamp(2px,1.5vw,6px);
+  color:var(--muted);margin-bottom:18px;
+}
+.date-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(201,165,90,.3);
+  padding:8px 16px;border-radius:2px;
+  font-size:11px;letter-spacing:2px;color:var(--gold);
+}
+.date-pipe{width:1px;height:12px;background:rgba(201,165,90,.35)}
+
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--muted);font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  animation:cuePulse 2.5s ease-in-out infinite;
+}
+.scroll-line{width:1px;height:32px;background:linear-gradient(var(--gold),transparent)}
+@keyframes cuePulse{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* ── COUNTDOWN ── */
+.cd-section{
+  background:var(--navy2);padding:44px 20px;text-align:center;
+  border-top:1px solid rgba(201,165,90,.08);
+  border-bottom:1px solid rgba(201,165,90,.08);
+}
+.sec-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:5px;color:var(--gold);margin-bottom:24px;
+}
+.cd-grid{display:flex;gap:10px;justify-content:center}
+.cd-box{
+  flex:1;max-width:74px;padding:14px 6px 10px;
+  border:1px solid rgba(201,165,90,.18);
+  background:rgba(255,255,255,.02);
+}
+.cd-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,10vw,44px);line-height:1;color:var(--gold2);display:block;
+}
+.cd-lbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}
+
+/* ── TIMELINE ── */
+.info-section{padding:56px 20px;max-width:480px;margin:0 auto}
+.big-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(30px,9vw,48px);letter-spacing:3px;color:var(--white);
+  margin-bottom:4px;line-height:1;
+}
+.big-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(16px,4.5vw,22px);color:var(--muted);margin-bottom:36px;
+}
+.timeline{display:flex;flex-direction:column}
+.tl-item{
+  display:grid;grid-template-columns:52px 1px 1fr;
+  gap:0 16px;padding-bottom:32px;align-items:start;
+}
+.tl-item:last-child{padding-bottom:0}
+.tl-time{
+  font-family:'Bebas Neue',sans-serif;font-size:15px;
+  letter-spacing:1px;color:var(--gold);text-align:right;padding-top:1px;line-height:1.2;
+}
+.tl-time small{font-size:9px;color:var(--muted);letter-spacing:1px;display:block}
+.tl-line{background:rgba(201,165,90,.18);position:relative}
+.tl-dot{
+  position:absolute;top:5px;left:50%;transform:translateX(-50%);
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);
+}
+.tl-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(16px,4.5vw,20px);letter-spacing:2px;color:var(--white);margin-bottom:4px;
+}
+.tl-desc{font-size:12px;color:var(--muted);line-height:1.75}
+
+/* ── LUGAR ── */
+.lugar-section{
+  background:var(--navy3);padding:44px 20px;text-align:center;
+  border-top:1px solid rgba(201,165,90,.08);
+  border-bottom:1px solid rgba(201,165,90,.08);
+}
+.lugar-icon{font-size:28px;margin-bottom:12px}
+.lugar-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(18px,5vw,26px);letter-spacing:3px;color:var(--white);margin-bottom:6px;
+}
+.lugar-sub{font-size:13px;color:var(--muted);line-height:1.8}
+.map-btn{
+  display:inline-block;margin-top:18px;
+  padding:10px 22px;border:1px solid rgba(201,165,90,.3);border-radius:2px;
+  color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:background .2s;
+}
+.map-btn:active{background:rgba(201,165,90,.1)}
+
+/* ── DRESSCODE ── */
+.dc-section{
+  padding:52px 20px;text-align:center;
+  background:var(--navy);
+}
+.dc-inner{max-width:420px;margin:0 auto}
+.dc-swatches{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 14px}
+.dc-swatch{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.1);
+}
+.dc-note{font-size:12px;color:var(--muted);line-height:1.7;max-width:300px;margin:0 auto}
+.dc-highlight{
+  display:inline-block;padding:4px 12px;
+  background:rgba(10,33,73,.5);border:1px solid rgba(13,33,73,.8);
+  color:#5b9ee1;border-radius:2px;font-size:11px;margin:10px 0;
+  letter-spacing:1px;
+}
+
+/* ── RSVP ── */
+.rsvp-section{
+  padding:56px 20px;
+  background:linear-gradient(180deg,var(--navy) 0%,#050c14 100%);
+}
+.rsvp-inner{max-width:480px;margin:0 auto}
+.rsvp-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,8vw,44px);letter-spacing:4px;
+  color:var(--white);text-align:center;margin-bottom:4px;
+}
+.rsvp-sub{text-align:center;font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:32px}
+.fgroup{margin-bottom:16px}
+.flabel{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.finput,.fselect,.ftextarea{
+  width:100%;padding:13px 14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,165,90,.18);
+  color:var(--white);font-family:'Inter',sans-serif;font-size:15px;
+  -webkit-appearance:none;appearance:none;
+  outline:none;border-radius:3px;transition:border-color .2s;
+}
+.finput::placeholder,.ftextarea::placeholder{color:rgba(255,255,255,.22)}
+.finput:focus,.fselect:focus,.ftextarea:focus{border-color:var(--gold)}
+.fselect{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a55a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fselect option{background:#0a1520;color:#fff}
+.ftextarea{resize:none;min-height:80px}
+.btn-confirm{
+  width:100%;padding:16px;
+  background:var(--gold);border:none;border-radius:3px;
+  color:var(--navy);font-family:'Bebas Neue',sans-serif;
+  font-size:17px;letter-spacing:4px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s,transform .1s;margin-top:6px;
+}
+.btn-confirm:active{transform:scale(.98);background:var(--gold2)}
+.btn-confirm:disabled{opacity:.4;cursor:not-allowed}
+
+.success-area{display:none;text-align:center;padding:36px 16px}
+.success-icon{font-size:44px;margin-bottom:14px}
+.success-h{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--gold);margin-bottom:8px}
+.success-p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* ── ADMIN ── */
+.admin-section{background:#040b11;padding:44px 20px;display:none;border-top:1px solid rgba(201,165,90,.12)}
+.admin-inner{max-width:700px;margin:0 auto}
+.admin-h{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--gold);margin-bottom:20px;text-align:center}
+.admin-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.adm-inp{flex:1;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(201,165,90,.2);color:#fff;font-family:'Inter',sans-serif;font-size:14px;outline:none;border-radius:3px;min-width:160px}
+.adm-inp:focus{border-color:var(--gold)}
+.btn-login{padding:12px 20px;background:var(--gold);border:none;border-radius:3px;color:var(--navy);font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;cursor:pointer}
+.stats-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stat-pill{padding:5px 14px;border-radius:2px;font-size:11px;font-weight:500;letter-spacing:.5px}
+.sp-t{background:rgba(201,165,90,.12);color:var(--gold)}
+.sp-y{background:rgba(34,197,94,.1);color:#4ade80}
+.sp-n{background:rgba(239,68,68,.1);color:#f87171}
+.sp-m{background:rgba(251,191,36,.1);color:#fbbf24}
+.export-btn{padding:8px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(201,165,90,.2);border-radius:2px;color:var(--gold);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;margin-bottom:16px}
+.gtable{width:100%;border-collapse:collapse;font-size:12px}
+.gtable th{text-align:left;padding:8px 10px;background:rgba(201,165,90,.07);color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(201,165,90,.12)}
+.gtable td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--muted);vertical-align:top}
+.badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:500}
+.by{background:rgba(34,197,94,.1);color:#4ade80}
+.bn{background:rgba(239,68,68,.1);color:#f87171}
+.bm{background:rgba(251,191,36,.1);color:#fbbf24}
+
+/* ── FOOTER ── */
+.footer{padding:44px 20px;text-align:center;background:#040b11;border-top:1px solid rgba(201,165,90,.1)}
+.footer-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,6vw,32px);letter-spacing:5px;color:var(--gold)}
+.footer-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:6px;line-height:2}
+
+.filmstrip-b{width:100%;height:38px;background:#040b11;display:flex;align-items:center;overflow:hidden;border-top:1px solid rgba(201,165,90,.08)}
+.film-holes-r{display:flex;gap:0;animation:slideRev 16s linear infinite;white-space:nowrap}
+@keyframes slideRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* FAB */
+.fab{
+  position:fixed;bottom:20px;right:20px;
+  width:40px;height:40px;border-radius:2px;
+  background:rgba(201,165,90,.1);border:1px solid rgba(201,165,90,.25);
+  color:rgba(201,165,90,.5);font-size:16px;cursor:pointer;z-index:99;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgmusic" loop preload="none">
+  <!-- Música instrumental suave - el usuario puede reemplazar el src con su canción favorita -->
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="music-btn" onclick="toggleMusic()" aria-label="Música">♪</button>
+<div class="music-hint" id="music-hint">Toca para reproducir música 🎵</div>
+
+<!-- FILMSTRIP TOP -->
+<div class="filmstrip">
+  <div class="film-holes" id="fh-top"></div>
+  <span class="film-text">ÁNGELES DANIELA · XV AÑOS · 22 · 08 · 2026</span>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="spotlight"></div>
+  <div id="particles"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Una noche para recordar siempre</p>
+    <div class="frame-line"></div>
+    <div class="frame-box">
+      <div class="fc tl"></div><div class="fc tr"></div>
+      <div class="fc bl"></div><div class="fc br"></div>
+      <div class="hero-xv">XV</div>
+      <h1 class="hero-name">Ángeles Daniela</h1>
+      <p class="hero-fullname">Patiño Rosales</p>
+    </div>
+    <div class="frame-line" style="margin-bottom:22px"></div>
+    <div class="date-pill">
+      <span>Sábado</span>
+      <span class="date-pipe"></span>
+      22 Agosto
+      <span class="date-pipe"></span>
+      2026
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Ver más</span>
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN ══ -->
+<div class="cd-section">
+  <p class="sec-label">— Faltan para la gran noche —</p>
+  <div class="cd-grid">
+    <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Días</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Horas</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Min</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Seg</span></div>
+  </div>
+</div>
+
+<!-- ══ TIMELINE ══ -->
+<div class="info-section">
+  <p class="sec-label">— El programa del día —</p>
+  <h2 class="big-title">Una celebración</h2>
+  <p class="big-sub">que no olvidaremos</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">1:00<small>PM</small></div>
+      <div class="tl-line"><div class="tl-dot"></div></div>
+      <div>
+        <p class="tl-title">Santa Misa</p>
+        <p class="tl-desc">Templo Señor de las Maravillas<br>La Trinidad, Abasolo, Gto.<br>Acompáñanos en este momento de fe.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time" style="font-size:11px;padding-top:3px">Al<small>terminar</small></div>
+      <div class="tl-line"><div class="tl-dot"></div></div>
+      <div>
+        <p class="tl-title">Comida & Recepción</p>
+        <p class="tl-desc">Cancha de Usos Múltiples<br>La Trinidad, Abasolo, Gto.<br>Comida, música y mucha alegría.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time" style="color:var(--muted);font-size:18px">✦</div>
+      <div class="tl-line"><div class="tl-dot" style="background:var(--muted);box-shadow:none"></div></div>
+      <div>
+        <p class="tl-title" style="color:var(--muted)">Vals & Fiesta</p>
+        <p class="tl-desc">¡A bailar y celebrar a Daniela toda la noche!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LUGAR ══ -->
+<div class="lugar-section">
+  <div class="lugar-icon">📍</div>
+  <p class="sec-label">— Dónde nos vemos —</p>
+  <p class="lugar-name">La Trinidad</p>
+  <p class="lugar-sub">
+    Municipio de Abasolo, Guanajuato<br>
+    <span style="color:rgba(122,144,168,.6);font-size:11px">Templo Señor de las Maravillas · Cancha de Usos Múltiples</span>
+  </p>
+  <a class="map-btn" href="https://maps.google.com/?q=La+Trinidad+Abasolo+Guanajuato+Mexico" target="_blank">
+    📌 Ver en Maps
+  </a>
+</div>
+
+<!-- ══ DRESSCODE ══ -->
+<div class="dc-section">
+  <div class="dc-inner">
+    <p class="sec-label">— Vestimenta —</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,7vw,38px);letter-spacing:3px;margin-bottom:6px">Código de vestimenta</h2>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);margin-bottom:4px">
+      Formal · Pueden venir del color que gusten
+    </p>
+    <p class="dc-note">
+      Cualquier color es bienvenido 🎨<br>
+      <span class="dc-highlight">💙 El vestido de Daniela es Azul Marino</span><br>
+      Si quieres coordinar con ella, aquí su paleta de colores:
+    </p>
+    <div class="dc-swatches">
+      <div class="dc-swatch" style="background:#0d2149" title="Azul marino"></div>
+      <div class="dc-swatch" style="background:#1a3a6e" title="Azul real"></div>
+      <div class="dc-swatch" style="background:#2c5f9e" title="Azul acero"></div>
+      <div class="dc-swatch" style="background:#c9a55a" title="Dorado"></div>
+      <div class="dc-swatch" style="background:#e8e0cc" title="Champagne"></div>
+      <div class="dc-swatch" style="background:#8a9bb0" title="Plateado"></div>
+    </div>
+    <p class="dc-note" style="font-size:11px;opacity:.7">Por favor evita el blanco para damas ✨</p>
+  </div>
+</div>
+
+<!-- ══ RSVP ══ -->
+<div class="rsvp-section">
+  <div class="rsvp-inner">
+    <p class="sec-label" style="text-align:center">— Confirmación —</p>
+    <h2 class="rsvp-title">Confirma tu lugar</h2>
+    <p class="rsvp-sub">Fecha límite · 15 de agosto 2026</p>
+
+    <div id="form-area">
+      <div class="fgroup">
+        <label class="flabel">Tu nombre completo</label>
+        <input id="inp-n" class="finput" type="text" placeholder="Nombre y apellido" autocomplete="name">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">WhatsApp / Teléfono</label>
+        <input id="inp-t" class="finput" type="tel" placeholder="33 1234 5678" autocomplete="tel">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">¿Cuántos asistentes incluyes?</label>
+        <select id="inp-num" class="fselect">
+          <option value="">Selecciona…</option>
+          <option value="1">Solo yo</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+          <option value="5">5 o más</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">¿Confirmas tu asistencia?</label>
+        <select id="inp-a" class="fselect">
+          <option value="">Selecciona…</option>
+          <option value="Sí, asistiré">✅ Sí, asistiré con gusto</option>
+          <option value="No podré asistir">❌ No podré asistir</option>
+          <option value="Tal vez">🤔 Tal vez, aviso después</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Mensaje para Daniela (opcional)</label>
+        <textarea id="inp-m" class="ftextarea" placeholder="Escríbele algo bonito…"></textarea>
+      </div>
+      <button class="btn-confirm" id="btn-send" onclick="enviar()">Confirmar asistencia</button>
+    </div>
+
+    <div class="success-area" id="success-area">
+      <div class="success-icon">🎬</div>
+      <h3 class="success-h">¡Registro listo!</h3>
+      <p class="success-p" id="success-p">Nos vemos en la fiesta de Daniela.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN ══ -->
+<div class="admin-section" id="admin-sec">
+  <div class="admin-inner">
+    <h2 class="admin-h">— Lista de invitados —</h2>
+    <div id="al-login">
+      <div class="admin-row">
+        <input id="adm-pw" class="adm-inp" type="password" placeholder="Contraseña admin">
+        <button class="btn-login" onclick="loginAdm()">Entrar</button>
+      </div>
+    </div>
+    <div id="al-content" style="display:none">
+      <div class="stats-row" id="stats-row"></div>
+      <button class="export-btn" onclick="exportCSV()">⬇ Exportar CSV</button>
+      <div style="overflow-x:auto">
+        <table class="gtable">
+          <thead><tr><th>#</th><th>Nombre</th><th>Tel</th><th>Pers.</th><th>Asistencia</th><th>Mensaje</th><th>Fecha</th></tr></thead>
+          <tbody id="gbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <p class="footer-name">Ángeles Daniela<br>Patiño Rosales</p>
+  <p class="footer-sub">
+    XV Años · 22 · 08 · 2026<br>
+    La Trinidad, Abasolo, Guanajuato
+  </p>
+  <p style="font-size:9px;color:rgba(122,144,168,.3);margin-top:18px;letter-spacing:2px">CON AMOR DE SU FAMILIA</p>
+</footer>
+
+<div class="filmstrip-b"><div class="film-holes-r" id="fh-bot"></div></div>
+
+<button class="fab" onclick="toggleAdm()" title="Admin">⚙</button>
+
+<script>
+// ── FILM HOLES ──
+function makeHoles(id,n){
+  const c=document.getElementById(id);
+  let s='';for(let i=0;i<n;i++)s+='<div class="film-hole"></div>';
+  c.innerHTML=s+s;
+}
+makeHoles('fh-top',18);makeHoles('fh-bot',18);
+
+// ── PARTICLES ──
+(function(){
+  const w=document.getElementById('particles');
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div');p.className='particle';
+    const s=1+Math.random()*2.5;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*15}%;animation-duration:${12+Math.random()*14}s;animation-delay:${Math.random()*14}s;`;
+    w.appendChild(p);
+  }
+})();
+
+// ── COUNTDOWN ──
+const EVT=new Date('2026-08-22T13:00:00');
+function tick(){
+  const d=EVT-new Date();
+  if(d<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(i=>document.getElementById(i).textContent='0');return;}
+  document.getElementById('cd-d').textContent=Math.floor(d/86400000);
+  document.getElementById('cd-h').textContent=Math.floor((d%86400000)/3600000);
+  document.getElementById('cd-m').textContent=Math.floor((d%3600000)/60000);
+  document.getElementById('cd-s').textContent=Math.floor((d%60000)/1000);
+}
+tick();setInterval(tick,1000);
+
+// ── MUSIC ──
+let playing=false;
+const audio=document.getElementById('bgmusic');
+const btn=document.getElementById('music-btn');
+function toggleMusic(){
+  if(playing){audio.pause();btn.textContent='♪';btn.classList.remove('playing');playing=false;}
+  else{audio.play().then(()=>{btn.textContent='♬';btn.classList.add('playing');playing=true;}).catch(()=>{});}
+}
+// hide hint after animation
+setTimeout(()=>{const h=document.getElementById('music-hint');if(h)h.remove();},4200);
+
+// ── STORAGE ──
+const KEY='dani_xv_2026';
+const getG=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
+const saveG=l=>localStorage.setItem(KEY,JSON.stringify(l));
+
+// ── RSVP ──
+function enviar(){
+  const n=document.getElementById('inp-n').value.trim();
+  const t=document.getElementById('inp-t').value.trim();
+  const num=document.getElementById('inp-num').value;
+  const a=document.getElementById('inp-a').value;
+  const m=document.getElementById('inp-m').value.trim();
+  if(!n){alert('Por favor escribe tu nombre.');return;}
+  if(!a){alert('Por favor indica si asistirás.');return;}
+  const btn=document.getElementById('btn-send');
+  btn.disabled=true;btn.textContent='Registrando…';
+  const rec={id:Date.now(),nombre:n,tel:t,personas:num||'1',asiste:a,mensaje:m,fecha:new Date().toLocaleString('es-MX')};
+  const list=getG();list.push(rec);saveG(list);
+  setTimeout(()=>{
+    document.getElementById('form-area').style.display='none';
+    document.getElementById('success-area').style.display='block';
+    const msgs={'Sí, asistiré':'¡Te esperamos! Será una noche increíble. 🌟','No podré asistir':'Gracias por avisarnos. ¡Te mandamos un abrazo enorme! 💙','Tal vez':'¡Entendido! Avísanos en cuanto puedas. 😊'};
+    document.getElementById('success-p').textContent=msgs[a]||'¡Gracias por confirmar!';
+  },700);
+}
+
+// ── ADMIN ──
+const ADM_PW='daniela2026';
+function toggleAdm(){
+  const s=document.getElementById('admin-sec');
+  s.style.display=s.style.display==='block'?'none':'block';
+  if(s.style.display==='block')s.scrollIntoView({behavior:'smooth'});
+}
+function loginAdm(){
+  if(document.getElementById('adm-pw').value!==ADM_PW){alert('Contraseña incorrecta.');return;}
+  document.getElementById('al-login').style.display='none';
+  document.getElementById('al-content').style.display='block';
+  renderG();
+}
+function renderG(){
+  const list=getG(),body=document.getElementById('gbody');body.innerHTML='';
+  const si=list.filter(g=>g.asiste==='Sí, asistiré');
+  const no=list.filter(g=>g.asiste==='No podré asistir').length;
+  const mb=list.filter(g=>g.asiste==='Tal vez').length;
+  const pers=si.reduce((s,g)=>s+parseInt(g.personas||1),0);
+  document.getElementById('stats-row').innerHTML=`<span class="stat-pill sp-t">Total: ${list.length}</span><span class="stat-pill sp-y">✅ Sí: ${si.length} (${pers} pers.)</span><span class="stat-pill sp-n">❌ No: ${no}</span><span class="stat-pill sp-m">🤔 Tal vez: ${mb}</span>`;
+  if(!list.length){body.innerHTML='<tr><td colspan="7" style="text-align:center;padding:20px;color:rgba(122,144,168,.4)">Sin confirmaciones aún.</td></tr>';return;}
+  list.forEach((g,i)=>{
+    const bc=g.asiste==='Sí, asistiré'?'by':g.asiste==='No podré asistir'?'bn':'bm';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td style="color:#fff;font-weight:500">${esc(g.nombre)}</td><td>${esc(g.tel||'—')}</td><td style="text-align:center">${esc(g.personas||'1')}</td><td><span class="badge ${bc}">${esc(g.asiste)}</span></td><td style="max-width:140px;font-size:11px">${esc(g.mensaje||'—')}</td><td style="font-size:10px;white-space:nowrap">${esc(g.fecha||'')}</td>`;
+    body.appendChild(tr);
+  });
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function exportCSV(){
+  const l=getG();
+  const csv=[['#','Nombre','Teléfono','Personas','Asistencia','Mensaje','Fecha'],...l.map((g,i)=>[i+1,g.nombre,g.tel||'',g.personas||'1',g.asiste,g.mensaje||'',g.fecha||''])].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='invitados_dani_xv.csv';a.click();
+}
+</script>
+</body>
+</html>
